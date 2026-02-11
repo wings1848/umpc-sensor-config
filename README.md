@@ -1,6 +1,6 @@
 # UMPC Sensor Config
 
-用于在 GPD Pocket 3 等 UMPC 设备上配置屏幕自动旋转的 Shell 脚本。
+用于在 GPD Pocket 3设备上配置屏幕自动旋转的 Shell 脚本。
 
 ## 功能特性
 

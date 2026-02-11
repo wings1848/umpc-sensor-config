@@ -5,18 +5,19 @@ This repository contains a Bash script for configuring sensors on GPD Pocket 3 U
 ## Project Overview
 
 - **Language**: Bash/shell scripting
-- **Main Script**: `umpc-sensor-config.sh` (~445 lines)
+- **Main Script**: `umpc-sensor-config.sh` (~446 lines)
 - **Purpose**: Configure screen auto-rotation via iio-sensor-proxy on GPD Pocket 3
 - **Target**: Linux systems with systemd
 
 ## Build/Lint/Test Commands
 
-### Linting
+### Linting (Run before committing)
+
 ```bash
-# Check script for common errors and style issues
+# Check script for common errors and style issues (MUST RUN before committing)
 shellcheck umpc-sensor-config.sh
 
-# Check syntax without executing
+# Check syntax without executing (MUST RUN before committing)
 bash -n umpc-sensor-config.sh
 
 # Verify all scripts in the project
@@ -25,9 +26,8 @@ shellcheck **/*.sh
 
 ### Testing
 
-#### Running Tests
 ```bash
-# Run all tests (requires bats-core)
+# Run all tests (requires bats-core to be installed)
 bats tests/
 
 # Run a single test file
@@ -44,9 +44,10 @@ bats --tap tests/
 ```
 
 #### Creating Tests
-- Use `bats-core` for testing (install via package manager)
+- Use `bats-core` for testing (install via package manager: `apt install bats` or similar)
 - Place test files in `tests/` directory as `test_*.bats` or `*_test.bats`
 - Use `@test` annotations for test cases
+- Note: The `tests/` directory does not exist yet - create it when adding tests
 
 Example:
 ```bash
@@ -55,6 +56,10 @@ Example:
 @test "script syntax is valid" {
   bash -n umpc-sensor-config.sh
 }
+
+@test "script passes shellcheck" {
+  shellcheck umpc-sensor-config.sh
+}
 ```
 
 ## Code Style Guidelines
@@ -62,6 +67,7 @@ Example:
 ### Bash/Shell Script Standards
 
 #### Shebang and Strict Mode
+Always use at the top of scripts:
 ```bash
 #!/usr/bin/env bash
 set -o errexit
@@ -114,7 +120,7 @@ Control verbosity via `LOG_LEVEL` environment variable.
 ├── umpc-sensor-config.sh          # Main configuration script
 ├── data/                          # Configuration data files
 │   └── 61-gpd-pocket3-sensor-local.hwdb
-├── tests/                         # Test files (bats-core)
+├── tests/                         # Test files (bats-core) - TO BE CREATED
 ├── README.md                      # Project documentation
 ├── LICENSE                        # MIT License
 └── AGENTS.md                      # This file
@@ -131,6 +137,15 @@ Control verbosity via `LOG_LEVEL` environment variable.
 ### Development Dependencies
 - `shellcheck` - Static analysis for shell scripts
 - `bats-core` - Testing framework for Bash
+
+## Pre-commit Checklist
+
+Before creating a commit, agents MUST:
+1. Run `bash -n umpc-sensor-config.sh` to check syntax
+2. Run `shellcheck umpc-sensor-config.sh` to check for issues
+3. If tests exist, run `bats tests/` to ensure they pass
+4. Verify user-facing messages are in Chinese
+5. Ensure code comments are in English
 
 ## Important Notes
 
@@ -158,4 +173,10 @@ LOG_LEVEL=DEBUG sudo ./umpc-sensor-config.sh enable
 
 # Dry run to see what would happen
 sudo ./umpc-sensor-config.sh --dry-run enable
+
+# Check script syntax only
+bash -n umpc-sensor-config.sh
+
+# Run shellcheck
+shellcheck umpc-sensor-config.sh
 ```
